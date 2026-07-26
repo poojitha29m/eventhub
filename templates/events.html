@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Events | EventHub</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+</head>
+
+<body>
+
+<nav>
+
+    <h2>🎓 EventHub</h2>
+
+    <ul>
+
+        <li><a href="/">Home</a></li>
+        <li><a href="/events">Events</a></li>
+        <li><a href="/my-events">My Events</a></li>
+        <li><a href="/logout">Logout</a></li>
+
+    </ul>
+
+</nav>
+
+<div class="container">
+
+    <h1 style="text-align:center; margin-bottom:30px;">
+        Upcoming Events
+    </h1>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            {% for category, message in messages %}
+
+                <div class="flash {{ category }}">
+                    {{ message }}
+                </div>
+
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+
+    <div class="events-container">
+
+        {% if events %}
+
+            {% for event in events %}
+
+            <div class="event-card">
+
+                <img
+                    src="{{ url_for('static', filename='images/' + event['image']) }}"
+                    alt="{{ event['title'] }}">
+
+                <div class="event-content">
+
+                    <h2>{{ event["title"] }}</h2>
+
+                    <p>
+                        <i class="fa-solid fa-calendar-days"></i>
+                        <strong>Date:</strong>
+                        {{ event["date"] }}
+                    </p>
+
+                    <p>
+                        <i class="fa-solid fa-clock"></i>
+                        <strong>Time:</strong>
+                        {{ event["time"] }}
+                    </p>
+
+                    <p>
+                        <i class="fa-solid fa-location-dot"></i>
+                        <strong>Venue:</strong>
+                        {{ event["venue"] }}
+                    </p>
+
+                    <p>
+                        {{ event["description"] }}
+                    </p>
+
+                    <a
+                        href="{{ url_for('register_event', event_id=event['id']) }}"
+                        class="register-btn">
+
+                        Register Now
+
+                    </a>
+
+                </div>
+
+            </div>
+
+            {% endfor %}
+
+        {% else %}
+
+            <div style="text-align:center; width:100%;">
+
+                <h2>No Events Available</h2>
+
+                <p>Please check back later.</p>
+
+            </div>
+
+        {% endif %}
+
+    </div>
+
+</div>
+
+</body>
+
+</html>

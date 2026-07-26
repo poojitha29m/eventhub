@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Events | EventHub</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<nav>
+    <h2>🎓 EventHub</h2>
+
+    <ul>
+        <li><a href="/">Home</a></li>
+        <li><a href="/events">Events</a></li>
+        <li><a href="/my-events">My Events</a></li>
+        <li><a href="/logout">Logout</a></li>
+    </ul>
+</nav>
+
+<div style="width:90%; margin:auto; padding-top:120px;">
+
+    <h1 style="text-align:center; margin-bottom:30px;">
+        My Registered Events
+    </h1>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            {% for category, message in messages %}
+                <div class="flash {{ category }}">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+
+    {% if events %}
+
+        <div class="events-container">
+
+            {% for event in events %}
+
+                <div class="event-card">
+
+                    <div class="event-content">
+
+                        <h2>{{ event["title"] }}</h2>
+
+                        <p>
+                            <strong>Date:</strong>
+                            {{ event["date"] }}
+                        </p>
+
+                        <p>
+                            <strong>Time:</strong>
+                            {{ event["time"] }}
+                        </p>
+
+                        <p>
+                            <strong>Venue:</strong>
+                            {{ event["venue"] }}
+                        </p>
+
+                        <p>
+                            {{ event["description"] }}
+                        </p>
+
+                        <a
+                            href="{{ url_for('cancel_registration', event_id=event['id']) }}"
+                            class="cancel-btn"
+                            onclick="return confirm('Cancel this registration?')">
+
+                            Cancel Registration
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+    {% else %}
+
+        <div style="text-align:center; padding:40px;">
+
+            <h2>You have not registered for any events.</h2>
+
+            <a href="{{ url_for('events') }}">
+                View Events
+            </a>
+
+        </div>
+
+    {% endif %}
+
+</div>
+
+</body>
+
+</html>

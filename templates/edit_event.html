@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Edit Event | EventHub</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <style>
+        .edit-event-page{
+            min-height:100vh;
+            padding:120px 20px 50px;
+            display:flex;
+            justify-content:center;
+            align-items:flex-start;
+        }
+
+        .edit-event-card{
+            width:100%;
+            max-width:650px;
+            background:white;
+            padding:35px;
+            border-radius:18px;
+            box-shadow:0 10px 30px rgba(0,0,0,0.15);
+        }
+
+        .edit-event-card h1{
+            text-align:center;
+            color:#1e3a8a;
+            margin-bottom:10px;
+        }
+
+        .edit-event-card > p{
+            text-align:center;
+            color:#666;
+            margin-bottom:25px;
+        }
+
+        .form-group{
+            margin-bottom:18px;
+        }
+
+        .form-group label{
+            display:block;
+            margin-bottom:7px;
+            font-weight:600;
+            color:#1e293b;
+        }
+
+        .form-group input,
+        .form-group textarea{
+            width:100%;
+            padding:13px;
+            border:1px solid #ccc;
+            border-radius:9px;
+            font-size:15px;
+            outline:none;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus{
+            border-color:#2563eb;
+        }
+
+        .form-group textarea{
+            min-height:120px;
+            resize:vertical;
+        }
+
+        .update-btn{
+            width:100%;
+            border:none;
+            background:#f59e0b;
+            color:white;
+            padding:14px;
+            border-radius:10px;
+            font-size:16px;
+            font-weight:600;
+            cursor:pointer;
+        }
+
+        .update-btn:hover{
+            background:#d97706;
+        }
+
+        .back-link{
+            display:block;
+            text-align:center;
+            margin-top:18px;
+            color:#2563eb;
+            text-decoration:none;
+            font-weight:600;
+        }
+    </style>
+</head>
+
+<body>
+
+<nav>
+    <h2>🎓 EventHub Admin</h2>
+
+    <ul>
+        <li><a href="/dashboard">Dashboard</a></li>
+        <li><a href="/add-event">Add Event</a></li>
+        <li><a href="/participants">Participants</a></li>
+        <li><a href="/logout">Logout</a></li>
+    </ul>
+</nav>
+
+<div class="edit-event-page">
+
+    <div class="edit-event-card">
+
+        <h1>Edit Event</h1>
+
+        <p>Update the event details below.</p>
+
+        <form method="POST"
+              action="{{ url_for('edit_event', event_id=event['id']) }}">
+
+            <div class="form-group">
+                <label>Event Title</label>
+
+                <input
+                    type="text"
+                    name="title"
+                    value="{{ event['title'] }}"
+                    required>
+            </div>
+
+            <div class="form-group">
+                <label>Event Date</label>
+
+                <input
+                    type="date"
+                    name="date"
+                    value="{{ event['date'] }}"
+                    required>
+            </div>
+
+            <div class="form-group">
+                <label>Event Time</label>
+
+                <input
+                    type="time"
+                    name="time"
+                    value="{{ event['time'] }}"
+                    required>
+            </div>
+
+            <div class="form-group">
+                <label>Venue</label>
+
+                <input
+                    type="text"
+                    name="venue"
+                    value="{{ event['venue'] }}"
+                    required>
+            </div>
+
+            <div class="form-group">
+                <label>Description</label>
+
+                <textarea
+                    name="description">{{ event['description'] }}</textarea>
+            </div>
+
+            <div class="form-group">
+                <label>Image Filename</label>
+
+                <input
+                    type="text"
+                    name="image"
+                    value="{{ event['image'] }}">
+
+                <small>
+                    The image must exist inside static/images.
+                </small>
+            </div>
+
+            <button type="submit"
+                    class="update-btn">
+
+                <i class="fa-solid fa-pen-to-square"></i>
+                Update Event
+
+            </button>
+
+        </form>
+
+        <a href="{{ url_for('dashboard') }}"
+           class="back-link">
+
+            Back to Dashboard
+
+        </a>
+
+    </div>
+
+</div>
+
+</body>
+
+</html>

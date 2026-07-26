@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Participants | EventHub</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <style>
+        .participants-page{
+            width:90%;
+            margin:auto;
+            padding:120px 0 50px;
+        }
+
+        .participants-page h1{
+            text-align:center;
+            color:#1e293b;
+            margin-bottom:30px;
+        }
+
+        .table-container{
+            overflow-x:auto;
+            background:white;
+            border-radius:16px;
+            box-shadow:0 8px 24px rgba(0,0,0,0.12);
+        }
+
+        .participants-table{
+            width:100%;
+            border-collapse:collapse;
+        }
+
+        .participants-table th,
+        .participants-table td{
+            padding:15px;
+            text-align:left;
+            border-bottom:1px solid #ddd;
+        }
+
+        .participants-table th{
+            background:#1e293b;
+            color:white;
+        }
+
+        .participants-table tr:hover{
+            background:#f8fafc;
+        }
+
+        .empty-message{
+            text-align:center;
+            padding:40px;
+            color:#555;
+        }
+
+        .back-btn{
+            display:inline-block;
+            margin-bottom:20px;
+            padding:11px 18px;
+            background:#2563eb;
+            color:white;
+            text-decoration:none;
+            border-radius:9px;
+            font-weight:600;
+        }
+
+        .back-btn:hover{
+            background:#1d4ed8;
+        }
+    </style>
+</head>
+
+<body>
+
+<nav>
+    <h2>🎓 EventHub Admin</h2>
+
+    <ul>
+        <li><a href="/dashboard">Dashboard</a></li>
+        <li><a href="/add-event">Add Event</a></li>
+        <li><a href="/participants">Participants</a></li>
+        <li><a href="/logout">Logout</a></li>
+    </ul>
+</nav>
+
+<div class="participants-page">
+
+    <h1>
+        <i class="fa-solid fa-users"></i>
+        Registered Participants
+    </h1>
+
+    <a href="{{ url_for('dashboard') }}"
+       class="back-btn">
+        Back to Dashboard
+    </a>
+
+    <div class="table-container">
+
+        {% if participants %}
+
+        <table class="participants-table">
+
+            <thead>
+                <tr>
+                    <th>S.No</th>
+                    <th>Participant Name</th>
+                    <th>Email</th>
+                    <th>Event</th>
+                    <th>Event Date</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for participant in participants %}
+
+                <tr>
+                    <td>{{ loop.index }}</td>
+                    <td>{{ participant["name"] }}</td>
+                    <td>{{ participant["email"] }}</td>
+                    <td>{{ participant["title"] }}</td>
+                    <td>{{ participant["date"] }}</td>
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+        {% else %}
+
+        <div class="empty-message">
+            <h2>No participants registered yet.</h2>
+        </div>
+
+        {% endif %}
+
+    </div>
+
+</div>
+
+</body>
+
+</html>

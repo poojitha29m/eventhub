@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Admin Login | EventHub</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+
+<body>
+
+<nav>
+    <h2>🎓 EventHub</h2>
+
+    <ul>
+        <li><a href="/">Home</a></li>
+        <li><a href="/events">Events</a></li>
+        <li><a href="/login">User Login</a></li>
+        <li><a href="/admin">Admin Login</a></li>
+    </ul>
+</nav>
+
+<div class="register-page">
+
+    <div class="register-card">
+
+        <h1>Admin Login</h1>
+
+        <p>Login to manage events and participants.</p>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="flash {{ category }}">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <form method="POST"
+              action="{{ url_for('admin') }}">
+
+            <div class="input-box">
+
+                <i class="fa-solid fa-user-shield"></i>
+
+                <input
+                    type="text"
+                    name="username"
+                    placeholder="Admin Username"
+                    required>
+
+            </div>
+
+            <div class="input-box">
+
+                <i class="fa-solid fa-lock"></i>
+
+                <input
+                    type="password"
+                    name="password"
+                    placeholder="Admin Password"
+                    required>
+
+            </div>
+
+            <button type="submit"
+                    class="register-btn">
+
+                Login as Admin
+
+            </button>
+
+        </form>
+
+        <div class="bottom-text">
+
+            User account?
+
+            <a href="{{ url_for('login') }}">
+                Login here
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+
+</html>

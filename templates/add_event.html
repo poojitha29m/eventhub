@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Add Event | EventHub</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <style>
+        .add-event-page{
+            min-height:100vh;
+            padding:120px 20px 50px;
+            display:flex;
+            justify-content:center;
+            align-items:flex-start;
+        }
+
+        .add-event-card{
+            width:100%;
+            max-width:650px;
+            background:white;
+            padding:35px;
+            border-radius:18px;
+            box-shadow:0 10px 30px rgba(0,0,0,0.15);
+        }
+
+        .add-event-card h1{
+            text-align:center;
+            color:#1e3a8a;
+            margin-bottom:10px;
+        }
+
+        .add-event-card > p{
+            text-align:center;
+            color:#666;
+            margin-bottom:25px;
+        }
+
+        .form-group{
+            margin-bottom:18px;
+        }
+
+        .form-group label{
+            display:block;
+            margin-bottom:7px;
+            font-weight:600;
+            color:#1e293b;
+        }
+
+        .form-group input,
+        .form-group textarea{
+            width:100%;
+            padding:13px;
+            border:1px solid #ccc;
+            border-radius:9px;
+            font-size:15px;
+            outline:none;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus{
+            border-color:#2563eb;
+        }
+
+        .form-group textarea{
+            min-height:120px;
+            resize:vertical;
+        }
+
+        .add-btn{
+            width:100%;
+            border:none;
+            background:#2563eb;
+            color:white;
+            padding:14px;
+            border-radius:10px;
+            font-size:16px;
+            font-weight:600;
+            cursor:pointer;
+        }
+
+        .add-btn:hover{
+            background:#1d4ed8;
+        }
+
+        .back-link{
+            display:block;
+            text-align:center;
+            margin-top:18px;
+            color:#2563eb;
+            text-decoration:none;
+            font-weight:600;
+        }
+    </style>
+</head>
+
+<body>
+
+<nav>
+    <h2>🎓 EventHub Admin</h2>
+
+    <ul>
+        <li><a href="/dashboard">Dashboard</a></li>
+        <li><a href="/add-event">Add Event</a></li>
+        <li><a href="/participants">Participants</a></li>
+        <li><a href="/logout">Logout</a></li>
+    </ul>
+</nav>
+
+<div class="add-event-page">
+
+    <div class="add-event-card">
+
+        <h1>Add New Event</h1>
+
+        <p>Enter the event details below.</p>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="flash {{ category }}">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <form method="POST"
+              action="{{ url_for('add_event') }}">
+
+            <div class="form-group">
+                <label>Event Title</label>
+
+                <input
+                    type="text"
+                    name="title"
+                    placeholder="Example: AI Workshop"
+                    required>
+            </div>
+
+            <div class="form-group">
+                <label>Event Date</label>
+
+                <input
+                    type="date"
+                    name="date"
+                    required>
+            </div>
+
+            <div class="form-group">
+                <label>Event Time</label>
+
+                <input
+                    type="time"
+                    name="time"
+                    required>
+            </div>
+
+            <div class="form-group">
+                <label>Venue</label>
+
+                <input
+                    type="text"
+                    name="venue"
+                    placeholder="Example: Seminar Hall"
+                    required>
+            </div>
+
+            <div class="form-group">
+                <label>Description</label>
+
+                <textarea
+                    name="description"
+                    placeholder="Enter event description"></textarea>
+            </div>
+
+            <div class="form-group">
+                <label>Image Filename</label>
+
+                <input
+                    type="text"
+                    name="image"
+                    placeholder="Example: workshop.jpg">
+
+                <small>
+                    Place this image inside the static/images folder.
+                </small>
+            </div>
+
+            <button type="submit"
+                    class="add-btn">
+
+                <i class="fa-solid fa-plus"></i>
+                Add Event
+
+            </button>
+
+        </form>
+
+        <a href="{{ url_for('dashboard') }}"
+           class="back-link">
+
+            Back to Dashboard
+
+        </a>
+
+    </div>
+
+</div>
+
+</body>
+
+</html>
